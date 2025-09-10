@@ -179,6 +179,9 @@ function renderCart() {
     };
     cartDropdown.appendChild(clearBtn);
   }
+  if (cart.length === 0 && clearBtn) {
+    clearBtn.remove();
+  }
 
   localStorage.setItem("cart", JSON.stringify(cart));
 }
