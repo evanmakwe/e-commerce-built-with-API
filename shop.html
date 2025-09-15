@@ -11,9 +11,20 @@
     <ul class="list">
       <li><img src="easyBuy.png" alt="" style="border-radius: 25px;"><li>
       <li><a href="home.html">HOME</a></li>
-      <li><a href="shop.html">SHOP</a></li>
-      <li><a href="add-product.html">ADD PRODUCT</a></li>
+      <li><a href="shop.html" style="color: #d6570d;">SHOP</a></li>
       <li><a href="contact.html">CONTACT</a></li>
+      <li><button id="add-product-nav">ADD PRODUCT</button></li>
+      <li>
+        <div id="filter-container" style="margin:20px;">
+          <button id="filter-btn" style="padding:6px 12px; border:none; background:#007bff; color:white; border-radius:4px; cursor:pointer;">
+            🔽 Filter by Category
+          </button>
+  <select id="filter-select" style="padding:6px; margin-left:10px; border-radius:4px;">
+    <option value="all">All</option>
+  </select>
+</div>
+      </li>
+      
     </ul>
   </nav>
 </header>
@@ -21,7 +32,7 @@
 <body>
   
 
-  <div id="products" class="products"></div>
+  <div id="products" class="products shop-products"></div>
 
   <div class="cart">
     <ul id="cart-items" class="cart-items"></ul>
@@ -29,7 +40,93 @@
   </div>
 
 
+  <div id="product-modal">
+    <div class="modal-content">
+      <button id="close-modal" title="Close">&times;</button>
+      <h1 style="color: rgb(255, 255, 255); padding-bottom: 20px;">Upload a new product</h1>
+      <form id="product-form">
+        <label for="product-name">Product Name:</label><br>
+        <input type="text" id="product-name" name="product-name"><br>
+        
+        <label for="product-image">Product Image URL:</label><br>
+        <input type="text" id="product-image" name="product-image"><br>
+        
+        <label for="product-price">Product Price</label><br>
+        <input type="text" id="product-price" name="product-price"><br>
+
+        <label for="product-rating">Rating of product</label><br>
+        <input type="text" id="product-rating" name="product-rating"><br>
+
+        <label for="rating-count">Number of ratings</label><br>
+        <input type="text" id="rating-count" name="rating-count"><br>
+
+        <label for="product-category">Category</label><br>
+        <select id="product-category" name="product-category"></select><br>
+
+        <label for="product-description">Describe your product</label><br>
+        <input type="text" id="product-description" name="product-description"><br>
+        
+        <button type="submit" id="submit-button" style="margin-top:16px;padding:10px 24px;background:#007bff;color:#fff;border:none;border-radius:6px;font-size:16px;cursor:pointer;">Submit</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const addProductNav = document.getElementById('add-product-nav');
+    const productModal = document.getElementById('product-modal');
+    const closeModalBtn = document.getElementById('close-modal');
+    const productForm = document.getElementById('product-form');
+
+    addProductNav.addEventListener('click', () => {
+      productModal.style.display = 'flex';
+    });
+
+    closeModalBtn.addEventListener('click', () => {
+      productModal.style.display = 'none';
+    });
+
+    window.addEventListener('click', (e) => {
+      if (e.target === productModal) {
+        productModal.style.display = 'none';
+      }
+    });
+
+    productForm.addEventListener('submit', function(e) {
+      productModal.style.display = 'none';
+    });
+  </script>
   
   <script src="script.js"></script>
 </body>
+<footer>
+  <ul>
+    <li>ABOUT</li>
+    <li><a href="#">Impact Stories</a></li>
+    <li><a href="#">Locations</a></li>
+    <li><a href="#">Leadership</a></li>
+  </ul>
+  <ul>
+    <li>BUSINESS</li>
+    <li><a href="#">Partnerships</a></li>
+    <li><a href="#">Affiliates</a></li>
+  </ul>
+  <ul>
+    <li>PEOPLE</li>
+    <li><a href="#">Find your Dream Job</a></li>
+    <li><a href="#">Faces of easyBuy</a></li>
+    <li><a href="#">Internships</a></li>
+  </ul>
+  <ul>
+    <li>HELP</li>
+    <li><a href="#">Contact Us</a></li>
+    <li><a href="#">FAQs</a></li>
+    <li><a href="#">Shipping & Returns</a></li>
+  </ul>
+  <ul>
+    <li>CONTACT US</li>
+    <li><a href="#">Investors</a></li>
+    <li><a href="#">Blog</a></li>
+  </ul>
+  <p >&copy; 2025 easyBuy. All rights reserved.</p>
+</footer>
 </html>

@@ -3,12 +3,14 @@ const productName = document.getElementById("product-name");
 const productImage = document.getElementById("product-image");
 const productPrice = document.getElementById("product-price");
 const productRating = document.getElementById("product-rating");
+const productCategory = document.getElementById("product-category");
 const productCount = document.getElementById("rating-count");
 const productDescription = document.getElementById("product-description");
 
 const productsContainer = document.getElementById("products");
 let cart = JSON.parse(localStorage.getItem("cart")) || [];
-let editingProductId = null;
+let editingProductId = null;  
+
 
 /* ---------------- CART ICON + DROPDOWN ---------------- */
 const cartIcon = document.createElement("div");
@@ -38,10 +40,36 @@ Object.assign(cartDropdown.style, {
 });
 cartDropdown.innerHTML = `
   <h4 style="margin-top:0">Cart Items</h4>
-  <ul id="cart-dropdown-list" style="list-style:none;padding:0"></ul>
+  <ul id="cart-dropdown-list" style="list-style:none;padding:0; max-height: 250px; overflow-y: auto;"></ul>
   <div id="cart-dropdown-total" style="margin-top:10px"></div>
 `;
+
 document.body.appendChild(cartDropdown);
+renderCart();
+
+// Toast notification container
+const toast = document.createElement("div");
+toast.id = "toast";
+Object.assign(toast.style, {
+  position: "fixed",
+  top: "-50px", // start hidden above viewport
+  left: "50%",
+  width: "80%",
+  transform: "translateX(-50%)",
+  backgroundColor: "#28a745", // green
+  color: "#fff",
+  padding: "10px 20px",
+  borderRadius: "6px",
+  fontWeight: "bold",
+  fontSize: "14px",
+  boxShadow: "0 2px 6px rgba(0,0,0,0.2)",
+  zIndex: "1200",
+  transition: "top 0.4s ease-in-out",
+});
+document.body.appendChild(toast);
+
+
+
 
 cartIcon.onclick = () => {
   cartDropdown.style.display =
@@ -148,10 +176,8 @@ function renderCart() {
   });
 
   cartDropdownTotal.textContent = `Total: $${total.toFixed(2)}`;
-  document.getElementById("cart-count").textContent = cart.reduce(
-    (sum, item) => sum + item.qty,
-    0
-  );
+const count = cart.reduce((sum, item) => sum + item.qty, 0);
+document.getElementById("cart-count").textContent = count;
 
   // Clear All button
   let clearBtn = document.getElementById("clear-cart-btn");
@@ -217,6 +243,7 @@ function renderProduct(product, isCustom = false) {
     <h3 style="margin:8px 0;text-align:center;">${product.title}</h3>
     <p style="margin:4px 0;">Rating: ${product.rating?.rate || 0} (${product.rating?.count || 0} reviews)</p>
     <p style="margin:4px 0;font-weight:bold;">$${parseFloat(product.price).toFixed(2)}</p>
+    <p style="margin:4px 0;font-size:13px;text-align:center;color:black;">${product.category || ""}</p>
     <div style="display:flex;flex-direction:column;gap:6px;width:100%;margin-top:auto;">
       <button class="view-details" style="padding:6px;border:none;background:#007bff;color:#fff;border-radius:4px;cursor:pointer;">View Details</button>
       <button class="add-to-cart" style="padding:6px;border:none;background:#28a745;color:#fff;border-radius:4px;cursor:pointer;">Add to Cart</button>
@@ -256,11 +283,21 @@ function renderProduct(product, isCustom = false) {
       productRating.value = product.rating?.rate || 0;
       productCount.value = product.rating?.count || 0;
       productDescription.value = product.description;
+      productCategory.value = product.category || "";
       form.scrollIntoView({ behavior: "smooth" });
     };
   }
 
   productsContainer.appendChild(div);
+}
+
+function showToast(message) {
+  toast.textContent = message;
+  toast.style.top = "20px"; // slide down
+
+  setTimeout(() => {
+    toast.style.top = "-50px"; // slide back up
+  }, 2000); // visible for 2 seconds
 }
 
 /* ---------------- ADD TO CART ---------------- */
@@ -272,17 +309,33 @@ function addToCart(product) {
     cart.push({ ...product, qty: 1 });
   }
   renderCart();
+  showToast(`${product.title} added to cart!`);
 }
 
 /* ---------------- LOAD INITIAL PRODUCTS ---------------- */
-fetch("https://fakestoreapi.com/products")
-  .then((res) => res.json())
-  .then((products) => {
-    products.forEach((p) => renderProduct(p, false));
+function loadProducts(selectedCategory = "all") {
+  productsContainer.innerHTML = "";
 
-    const savedProducts = JSON.parse(localStorage.getItem("customProducts")) || [];
-    savedProducts.forEach((p) => renderProduct(p, true));
-  });
+  if (selectedCategory === "all") {
+    fetch("https://fakestoreapi.com/products")
+      .then((res) => res.json())
+      .then((products) => {
+        products.forEach((p) => renderProduct(p, false));
+        const savedProducts = JSON.parse(localStorage.getItem("customProducts")) || [];
+        savedProducts.forEach((p) => renderProduct(p, true));
+      });
+  } else {
+    fetch(`https://fakestoreapi.com/products/category/${selectedCategory}`)
+      .then((res) => res.json())
+      .then((products) => {
+        products.forEach((p) => renderProduct(p, false));
+        const savedProducts = JSON.parse(localStorage.getItem("customProducts")) || [];
+        savedProducts.filter(p => p.category === selectedCategory)
+                     .forEach((p) => renderProduct(p, true));
+      });
+  }
+}
+loadProducts();
 
 /* ---------------- FORM SUBMIT ---------------- */
 form.addEventListener("submit", function (e) {
@@ -293,6 +346,7 @@ form.addEventListener("submit", function (e) {
     title: productName.value,
     price: parseFloat(productPrice.value),
     image: productImage.value,
+    category: productCategory.value,
     description: productDescription.value,
     rating: {
       rate: parseFloat(productRating.value) || 0,
@@ -308,16 +362,7 @@ form.addEventListener("submit", function (e) {
       p.id === editingProductId ? newProduct : p
     );
     localStorage.setItem("customProducts", JSON.stringify(savedProducts));
-
-    // Re-render all products
-    productsContainer.innerHTML = "";
-    fetch("https://fakestoreapi.com/products")
-      .then((res) => res.json())
-      .then((products) => {
-        products.forEach((p) => renderProduct(p, false));
-        savedProducts.forEach((p) => renderProduct(p, true));
-      });
-
+    loadProducts();
     editingProductId = null;
   } else {
     // Add new custom product
@@ -328,4 +373,40 @@ form.addEventListener("submit", function (e) {
 
   form.reset();
   window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+/* ---------------- CATEGORY DROPDOWNS ---------------- */
+const filterContainer = document.createElement("div");
+filterContainer.id = "filter-container";
+filterContainer.innerHTML = ``;
+document.body.insertBefore(filterContainer, productsContainer);
+
+const filterBtn = document.getElementById("filter-btn");
+const filterSelect = document.getElementById("filter-select");
+
+filterBtn.onclick = () => {
+  filterSelect.style.display = filterSelect.style.display === "none" ? "inline-block" : "none";
+};
+
+// Populate categories for both form and filter
+fetch("https://fakestoreapi.com/products/categories")
+  .then(res => res.json())
+  .then(categories => {
+    categories.forEach(cat => {
+      // Form category
+      const option1 = document.createElement("option");
+      option1.value = cat;
+      option1.textContent = cat.charAt(0).toUpperCase() + cat.slice(1);
+      productCategory.appendChild(option1);
+
+      // Filter dropdown
+      const option2 = document.createElement("option");
+      option2.value = cat;
+      option2.textContent = cat.charAt(0).toUpperCase() + cat.slice(1);
+      filterSelect.appendChild(option2);
+    });
+  });
+
+filterSelect.addEventListener("change", () => {
+  loadProducts(filterSelect.value);
 });

@@ -6,6 +6,21 @@
   <title>Product Details</title>
   <link rel="stylesheet" href="style.css">
 </head>
+<style>
+  .page-button {
+    margin-top: 16px;
+    padding: 10px 24px;
+    background: #007bff;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  .page-button:hover {
+    background: #0056b3;
+  }
+</style>
 <body>
   <div id="product-details"></div>
 
@@ -31,12 +46,13 @@
 
     function renderDetails(product) {
         container.innerHTML = `
-        <h1>${product.title}</h1>
+        <h1 style="color:black;">${product.title}</h1>
         <img src="${product.image}" alt="${product.title}" style="max-width:200px;">
-        <p><strong>Price:</strong> $${parseFloat(product.price).toFixed(2)}</p>
-        <p><strong>Rating:</strong> ${product.rating.rate} (${product.rating.count} reviews)</p>
-        <p><strong>Description:</strong> ${product.description}</p>
-        <button onclick="window.history.back()">⬅ Back</button>
+        <p style="color:black;"><strong>Category:</strong> ${product.category}</p>
+        <p style="color:black;"><strong>Price:</strong> $${parseFloat(product.price).toFixed(2)}</p>
+        <p style="color:black;"><strong>Rating:</strong> ${product.rating.rate} (${product.rating.count} reviews)</p>
+        <p style="color:black;"><strong>Description:</strong> ${product.description}</p>
+        <button class="page-button" onclick="window.history.back()">⬅ Back</button>
       `;
     }
   </script>

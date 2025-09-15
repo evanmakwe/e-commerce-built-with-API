@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CONTACT</title>
 </head>
+  <style>
+    #add-product-nav {
+      display: none;
+    }
+  </style>
 <link rel="stylesheet" href="style.css">
 <header>
   <nav>
@@ -12,21 +17,21 @@
       <li><img src="easyBuy.png" alt="" style="border-radius: 25px;"><li>
       <li><a href="home.html">HOME</a></li>
       <li><a href="shop.html">SHOP</a></li>
-      <li><a href="add-product.html">ADD PRODUCT</a></li>
-      <li><a href="#">CONTACT</a></li>
+      <li><a href="contact.html" style="color: #d6570d;">CONTACT</a></li>
+      <li><button id="add-product-nav">ADD PRODUCT</button></li>
+      
     </ul>
   </nav>
 </header>
 
 <body>
-    <div id="products" class="products"></div>
-
-
-
-
-
-  <h1 style="color: black; padding-bottom: 20px;">Contact Us</h1>
-  <form id="contact-form">
+    <div id="products" class="products container">
+      <h1 style="color: rgb(255, 255, 255); padding-bottom: 20px;">Contact Us</h1>
+      <img src="easyBuy.png" alt="" style="border-radius: 25px; width: 150px; height: 150px; justify-self: center;">
+      <p>
+        At easyBuy, we’re always here to make your shopping experience smooth and stress-free. Whether you have a question about your order, need help choosing a product, or simply want to share feedback, our team is ready to listen. Just fill out the form or reach us through any of the following methods:
+      </p>
+  <form id="contact-form" class="item">
     <label for="name">Name:</label><br>
     <input type="text" id="name" name="name"><br>
     
@@ -38,6 +43,63 @@
     
     <input type="submit" value="Submit" id="submit-button">
   </form>
+    <div class="item item-text">
+        <p id="contact-info" class="note">
+
+
+<ul id="contact-info">
+  <li>
+    📍 Visit Us <br>
+Come by our office/showroom for direct support and inquiries.
+  </li>
+  <li>
+    📞 Call Us <br>
+Reach our customer service team for quick assistance.
+  </li>
+  <li>
+✉️ Email Us <br>
+Prefer to write? Send us a message anytime, and we’ll get back to you promptly.
+  </li>
+  <li>
+💬 Live Chat <br>
+For instant help, use our live chat feature during business hours.
+  </li>
+</ul>
+  </p>
+    </div>
+    <p>Your satisfaction is our top priority, and we look forward to connecting with you.</p>
+    </div>
 
 </body>
+<footer>
+  <ul>
+    <li>ABOUT</li>
+    <li><a href="#">Impact Stories</a></li>
+    <li><a href="#">Locations</a></li>
+    <li><a href="#">Leadership</a></li>
+  </ul>
+  <ul>
+    <li>BUSINESS</li>
+    <li><a href="#">Partnerships</a></li>
+    <li><a href="#">Affiliates</a></li>
+  </ul>
+  <ul>
+    <li>PEOPLE</li>
+    <li><a href="#">Find your Dream Job</a></li>
+    <li><a href="#">Faces of easyBuy</a></li>
+    <li><a href="#">Internships</a></li>
+  </ul>
+  <ul>
+    <li>HELP</li>
+    <li><a href="#">Contact Us</a></li>
+    <li><a href="#">FAQs</a></li>
+    <li><a href="#">Shipping & Returns</a></li>
+  </ul>
+  <ul>
+    <li>CONTACT US</li>
+    <li><a href="#">Investors</a></li>
+    <li><a href="#">Blog</a></li>
+  </ul>
+  <p >&copy; 2025 easyBuy. All rights reserved.</p>
+</footer>
 </html>
